@@ -21,7 +21,7 @@ BROWSER := python3 -c "$$BROWSER_PYSCRIPT"
 help: ## this message
 	@python3 -c "$$PRINT_HELP_PYSCRIPT" < $(MAKEFILE_LIST)
 
-all: clean debug release test bench coverage install docs
+all: clean debug release test bench coverage install validate docs
 
 clean: ## remove build dir
 	rm -rf build/
