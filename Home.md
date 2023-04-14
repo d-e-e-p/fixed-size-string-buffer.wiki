@@ -26,9 +26,9 @@ Edit `factorial.h` and `main.cpp` to look like:
 │   └── lmath
 │       └── [factorial.h](include/lmath/factorial.h)
 └── standalone
-    ├── [CMakeLists.txt](standalone/CMakeLists.txt)
-    └── source
-        └── [main.cpp](standalone/source/main.cpp)
+.   ├── [CMakeLists.txt](standalone/CMakeLists.txt)
+.   └── source
+.       └── [main.cpp](standalone/source/main.cpp)
 </pre></big>
 
 No change is needed in `standalone/CMakeLists.txt` unless `main.cpp` needs external libraries.
@@ -89,9 +89,9 @@ setup the test dir to look like this, including the changes in these 2 files:
 
 <big><pre>
 └── test
-    ├── [CMakeLists.txt](test/CMakeLists.txt)
-    └── source
-        └── [010-TestCase.cpp](source/010-TestCase.cpp)
+.   ├── [CMakeLists.txt](test/CMakeLists.txt)
+.   └── source
+.       └── [010-TestCase.cpp](source/010-TestCase.cpp)
 </pre></big>
 
 As a demo, [Catch2](https://github.com/catchorg/Catch2) is used instead of Google Test.
@@ -185,7 +185,7 @@ docs/
 ├── [Doxyfile](docs/Doxyfile)
 ├── conf.py
 └── pages
-    └── about.dox
+.   └── about.dox
 </pre></big>
 
 
