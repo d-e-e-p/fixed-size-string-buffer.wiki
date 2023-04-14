@@ -24,14 +24,19 @@ Edit `factorial.h` and `main.cpp` to look like:
 ├── include
 │   └── lmath
 │       └── [factorial.h](include/lmath/factorial.h)
+├── source
+│   └── [factorial.cpp](source/factorial.cpp)
 └── standalone
 .   ├── [CMakeLists.txt](standalone/CMakeLists.txt)
 .   └── source
 .       └── [main.cpp](standalone/source/main.cpp)
 </pre></big>
 
-No change is needed in `standalone/CMakeLists.txt` unless `main.cpp` needs external libraries, 
-or project has source + include files. To incorporate source files, 
+No change is needed in `standalone/CMakeLists.txt` for single-include library.
+In this case factorial is built in separate .h and .cpp files, so the modidied
+`CMakeLists.txt` has an `add_library` command. 
+if `main.cpp` needs external libraries, they need to be found and added to this list
+using `find_package` or `CPMAddPackage`
 
 There is an example in this `CMakeLists.txt` of adding the boost library as an example.
 The standalone routine has been renamed from demo to main, so we need to change the default
@@ -173,7 +178,9 @@ Good luck getting that on a real project.
 Update [install/CMakeLists.txt](install/CMakeLists.txt) with new project name/version and run `make install`
 For a header-only library there are no changes needed: see [PackageProject.cmake](https://github.com/TheLartians/PackageProject.cmake) for all the settings.
 
-Single-header-only library is relatively easy to install: for more complex cases there should be a step that tries to test the installed version of library.
+Single-header-only library is relatively easy to install.  
+For more complex cases there should be a step that tries to test the installed version of library.
+Running `make validate` runs standalone code against installed location.
 
 # [] Step6: Generate Documentation
 
@@ -190,6 +197,12 @@ docs/
 .   └── about.dox
 </pre></big>
 
+# [] Step7: Copy dot files
+
+There are some dot files in the project that help with error detection and formatting:
+- `.ycm_extra_conf.py` : settings for [YouCompleteMe](http://ycm-core.github.io/YouCompleteMe/)
+- `.clang-tidy` : config for C++ linter tool [Clang-Tidy](https://clang.llvm.org/extra/clang-tidy/)
+- `.clang-format`:  auto format code using [ClangFormat](https://clang.llvm.org/docs/ClangFormat.html)
 
 # [] The End
 
