@@ -3,9 +3,13 @@
 Lets say the new project is called `Fac` and you're going to use the `lmath` namespace to define a class that computes
 factorial of large integers, eg 100! 
 
+## []Step0 : make sure everything runs!
+
+First validate that without any modifications `make all` works.  
+
 ## []Step1 : edit the standalone and include
 
-First validate that without any modifications `make all` works.  Then edit the files `factorial.h` and `main.cpp` to look like this:
+Edit the files `factorial.h` and `main.cpp` to look like this:
 
 <big><pre>
 ├── [Makefile](Makefile)
@@ -89,9 +93,88 @@ CPMAddPackage("gh:catchorg/Catch2@3.3.2")
 target_link_libraries(${PROJECT_NAME} Catch2::Catch2WithMain)
 ```
 
-`make test` should fail with some passing tests but eventually failing because Factorial(0) != 1
+`make test` should pass with something like:
+```bash
+1: ===============================================================================
+1: All tests passed (5 assertions in 2 test cases)
+1:
+1/1 Test #1: tests ............................   Passed    0.15 sec
+```
 
 ## []Step3 : Build benchmark
+
+Again, just for variety, Catch2 is used for benchmarking. this requires a small change in `Makefile` 
+where the `unit_bench` command has to be given test to run, `unit_bench "*"` runs all tests.
+
+boost is removed as requirement in `CMakeLists.txt` :
+
+<big><pre>
+├── bench
+│   ├── [CMakeLists.txt](bench/CMakeLists.txt)
+│   └── source
+│       └── [bench_fib.cpp](bench/source/bench_fib.cpp)
+</pre></big>
+
+`make bench` should spit out something like:
+```bash
+./build/bench/bin/unit_bench "*"
+Filters: "*"
+Randomness seeded to: 737927885
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+unit_bench is a Catch2 v3.3.2 host application.
+Run with -? for options
+
+-------------------------------------------------------------------------------
+Benchmark Fibonacci
+-------------------------------------------------------------------------------
+/U/d/f.wiki/bench/source/bench_fib.cpp:10
+...............................................................................
+
+benchmark name                       samples       iterations    estimated
+                                     mean          low mean      high mean
+                                     std dev       low std dev   high std dev
+-------------------------------------------------------------------------------
+fibonacci 10                                   100         54645          0 ns
+                                       0.310592 ns   0.310278 ns   0.311217 ns
+                                     0.00217671 ns 0.00129762 ns 0.00369103 ns
+
+...
+```
+
+## []Step4 : Run Coverage
+
+`make coverage` should run correctly using test infrastructure to produce:
+
+```bash
+
+Directory        Line Coverage      Functions coverage
+include/lmath	 100.0 %	2 / 2	100.0 %	1 / 1 
+test/source	     100.0 %	9 / 9	100.0 %	4 / 4
+
+```
+
+Good luck getting that on a real project.
+
+## []Step5: Setup cmake install process
+
+Update [install/CMakeLists.txt](install/CMakeLists.txt) with new project name/version and run `make install`
+For a header-only library there are no changes needed: see [PackageProject.cmake](https://github.com/TheLartians/PackageProject.cmake) for all the settings.
+
+## []Step6: Generate Documentation
+
+Update 'CMakeLists.txt' with project info. You might have to change last line of `Doxyfile` from 
+`M_SHOW_UNDOCUMENTED = NO` to `M_SHOW_UNDOCUMENTED = YES` to see all the files that don't have
+the special `\\\ @` type tags.
+
+<big><pre>
+docs/
+├── [CMakeLists.txt](docs/CMakeLists.txt)
+├── [Doxyfile](docs/Doxyfile)
+├── conf.py
+└── pages
+    └── about.dox
+</pre></big>
 
 
 
