@@ -60,9 +60,15 @@ coverage: ## check code coverage
 	-open build/coverage//coverage/index.html
 
 install: ## copy include files to install location
-	rm -rf ./build/release/CMakeCache.txt
+	rm -rf ./build/install/CMakeCache.txt
 	cmake -S install -B build/install -DCMAKE_INSTALL_PREFIX=$(INSTALL_LOCATION)
 	cmake --build build/install --config Release --target install
+
+validate: ## execute from the installed version
+	rm -rf ./build/validate/CMakeCache.txt
+	cmake -S validate -B build/validate -DCMAKE_INSTALL_PREFIX=$(INSTALL_LOCATION)
+	cmake --build build/validate --config Release 
+	./build/validate/bin/main 10
 
 docs: ## generate Doxygen HTML documentation, including API docs
 	rm -rf ./build/docs/CMakeCache.txt

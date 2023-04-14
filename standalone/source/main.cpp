@@ -11,7 +11,7 @@ int main(int argc, char* argv[]) {
       std::cerr << "Usage: " << argv[0] << " number" << std::endl;
         return EXIT_FAILURE;
     }
-    uint32_t num = atoi(argv[1]);
+    uint32_t num = (uint32_t) atoi(argv[1]);
     std::cout << " " << num << "! = " << f.fact(num) << std::endl;
     return EXIT_SUCCESS;
 }

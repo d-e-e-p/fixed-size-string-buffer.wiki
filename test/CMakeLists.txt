@@ -18,7 +18,10 @@ CPMAddPackage("gh:catchorg/Catch2@3.3.2")
 
 # ---Config Src --------
 
-file(GLOB sources CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp)
+file(GLOB sources CONFIGURE_DEPENDS 
+    ${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../source/*.cpp
+)
 
 message(STATUS "sources = ${sources} dir=${CMAKE_CURRENT_SOURCE_DIR}")
 

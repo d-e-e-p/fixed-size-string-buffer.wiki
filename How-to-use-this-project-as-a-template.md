@@ -1,5 +1,5 @@
 
-Lets say the new project is called `Factorial` and you're going to define a class that computes factorial!
+Lets say our new project is called `facto` and we're going to define a class that computes factorial of small integers.
 
 # [] Step0 : Replicate!
 
@@ -12,7 +12,7 @@ cd fixed-size-string-buffer
 make all
 ```
 
-Then rename project and push to validate actions under [.github/workflows/ci.yml](.github/workflows/ci.yml) execute correctly.
+Then checkin fork of project and push to validate actions using [.github/workflows/ci.yml](.github/workflows/ci.yml) execute correctly.
 For the steps below, results from ci.yml should be checked after every push.
 
 # [] Step1 : Create standalone/include files
@@ -30,7 +30,9 @@ Edit `factorial.h` and `main.cpp` to look like:
 .       └── [main.cpp](standalone/source/main.cpp)
 </pre></big>
 
-No change is needed in `standalone/CMakeLists.txt` unless `main.cpp` needs external libraries.
+No change is needed in `standalone/CMakeLists.txt` unless `main.cpp` needs external libraries, 
+or project has source + include files. To incorporate source files, 
+
 There is an example in this `CMakeLists.txt` of adding the boost library as an example.
 The standalone routine has been renamed from demo to main, so we need to change the default
 program run after debug/release in the `Makefile` from:

@@ -22,7 +22,10 @@ set(CMAKE_BUILD_TYPE "Release")
 CPMAddPackage("gh:catchorg/Catch2@3.3.2")
 
 # ---- Targets ---------
-file(GLOB sources CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp)
+file(GLOB sources CONFIGURE_DEPENDS
+    ${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../source/*.cpp
+)
 
 add_executable(${PROJECT_NAME} ${sources})
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_17)
