@@ -1,9 +1,9 @@
 
 Lets say the new project is called `Factorial` and you're going to define a class that computes factorial!
 
-# [] Step0 : make sure everything runs!
+# [] Step0 : Replicate!
 
-Clone or fork [fixed-size-string-buffer](https://github.com/d-e-e-p/fixed-size-string-buffer) and first validate that without any modifications `make all` works.
+Clone or fork [fixed-size-string-buffer](https://github.com/d-e-e-p/fixed-size-string-buffer) and first validate that without *any* modifications `make all` works.
 You might have to get your environment to resemble one of the runners with latest setup.
 
 ```bash
@@ -15,7 +15,7 @@ make all
 Then rename project and push to validate actions under [.github/workflows/ci.yml](.github/workflows/ci.yml) execute correctly.
 For the steps below, results from ci.yml should be checked after every push.
 
-# [] Step1 : edit the standalone and include files
+# [] Step1 : Create standalone/include files
 
 Edit `factorial.h` and `main.cpp` to look like:
 
@@ -113,9 +113,9 @@ target_link_libraries(${PROJECT_NAME} Catch2::Catch2WithMain)
 # [] Step3 : Run benchmark
 
 Again, just for variety, Catch2 is used for benchmarking. this requires a small change in `Makefile` 
-where the `unit_bench` command has to be given test to run, `unit_bench "*"` runs all tests.
+where the `unit_bench` command has to be given test to run, ie `unit_bench "*"` runs all tests.
 
-boost is removed as requirement in `CMakeLists.txt` :
+boost is commented out as requirement as in `CMakeLists.txt` :
 
 <big><pre>
 ├── bench
@@ -125,6 +125,7 @@ boost is removed as requirement in `CMakeLists.txt` :
 </pre></big>
 
 `make bench` should spit out something like:
+
 ```bash
 ./build/bench/bin/unit_bench "*"
 Filters: "*"
