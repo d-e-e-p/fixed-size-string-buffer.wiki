@@ -1,0 +1,66 @@
+---
+name: CI
+run-name: ${{ github.actor }} CI
+on:
+  push:
+    paths-ignore:
+      - 'README.md'
+      - 'Home.md'
+      - 'docs/**'
+jobs:
+  build-and-test:
+    runs-on: ${{ matrix.sys.os }}
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        sys:
+          - { os: windows-latest, shell: bash }
+          - { os: ubuntu-latest,  shell: bash }
+          - { os: macos-latest,   shell: bash }
+        configuration:
+          - release
+    defaults:
+      run:
+        shell: ${{ matrix.sys.shell }}
+    env:
+      OS: ${{ matrix.sys.os }}
+      CTEST_OUTPUT_ON_FAILURE: 1
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      CPM_SOURCE_CACHE: ${{ github.workspace }}/.cache/CPM
+      HOMEBREW_NO_AUTO_UPDATE: 1
+
+
+    steps:
+      - run: |
+          echo "🎉 job triggered by ${{ github.event_name }} event."
+          echo "🐧 running on ${{ runner.os }} server branch ${{ github.ref }} repository  ${{ github.repository }}."
+          echo "💡 cloning ${{ github.repository }} to ${{ runner.os }}"
+
+      - name: Checkout Code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 1
+
+      - uses: actions/cache@v3
+        with:
+          path: "**/.cache/CPM"
+          key: ${{ github.workflow }}-cpm-modules-${{ hashFiles('**/CMakeLists.txt', '**/*.cmake') }}
+
+      - run: make ${{ matrix.configuration }}
+      - run: make -j4 test
+      - run: make -j4 bench
+      - name: gen coverage info
+        if: runner.os == 'Linux'
+        run: make -j4 coverage
+
+      - name: Upload coverage reports to Codecov
+        if: runner.os == 'Linux'
+        uses: codecov/codecov-action@v3
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }} 
+          file: build/coverage/coverage.info
+          verbose: true 
+
+      - run: make install
+
+      - run: echo "🍏 This job's status is ${{ job.status }}."
