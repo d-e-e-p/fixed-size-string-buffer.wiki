@@ -1,56 +1,73 @@
 # A pre-allocated C++ header-only ring buffer for string messages
 
-## Example
+## How to use this project as a template
 
-see [src/unicode_example.cpp](src/unicode_example.cpp) for an example of how to instantiate a ring buffer:
-```cpp
-#include <iostream>
-#include "fixed_size_string_buffer.h"
+Lets say the new project is called `Fac` and you're going to use the `lmath` namespace to define a class that computes
+factorial of large integers, eg 100! 
 
-/*
- * test out printing of queues with special characters
- */
+### Step1 : edit the standalone and include
 
+First validate that without any modifications `make all` works.  Then edit the files under standalong and include:
 
-int main() {
+<big><pre>
+├── Makefile
+├── include
+│   └── lmath
+│       └── [factorial.h](include/lmath/factorial.h)
+└── standalone
+    ├── CMakeLists.txt
+    └── source
+        └── [main.cpp](standalone/source/main.cpp)
+</pre></big>
 
-  constexpr size_t num = 25;
-  auto foo = FixedSizeStringBuffer<num>();
+No change is needed in standalone/CMakeLists.txt unless main.cpp needs external libraries.
+There is an example in this CMakeLists.txt of adding the boost library as an example.
+The standalone routine has been renamed from demo to main, so we need to change the default
+program run by the Makefile from:
 
-  // push strings into buffer
-  std::cout << foo;
-  foo.push("1\t✊\n");  std::cout << foo;
-  foo.push("2✋\t\v");  std::cout << foo;
-  foo.push("3 ✌️i\r\n"); std::cout << foo;
-  foo.push("1\t✊\n");  std::cout << foo;
-
-  return 0;
-}
-```
-this example can be compiled and run with:
 ```bash
-g++ -std=c++17 -I include src/unicode_example.cpp
-./a.out
+./build/debug/bin/demo
 ```
-which will produce:
+
+to:
+
 ```bash
-           ⎧                                                                            ⎫
- buf[25] = ⎨  •  •  •  •  •  •  •  •  •  •  •  •  •  •  •  •  •  •  •  •  •  •  •  •  • ⎬
-           ⎩                                                                            ⎭
-           ⎧ ╭────────────────╮                                                         ⎫
- buf[25] = ⎨ ┤1  ␉  �  �  �  ␊├ •  •  •  •  •  •  •  •  •  •  •  •  •  •  •  •  •  •  • ⎬
-           ⎩ ╰────────────────╯                                                         ⎭
-           ⎧ ╭────────────────╮╭────────────────╮                                       ⎫
- buf[25] = ⎨ ┤1  ␉  �  �  �  ␊││2  �  �  �  ␉  ␋├ •  •  •  •  •  •  •  •  •  •  •  •  • ⎬
-           ⎩ ╰────────────────╯╰────────────────╯                                       ⎭
-           ⎧ ╭────────────────╮╭────────────────╮╭────────────────────────────╮         ⎫
- buf[25] = ⎨ ┤1  ␉  �  �  �  ␊││2  �  �  �  ␉  ␋││3  ␠  �  �  �  �  �  �  ␍  ␊├ •  •  • ⎬
-           ⎩ ╰────────────────╯╰────────────────╯╰────────────────────────────╯         ⎭
-           ⎧ ────────╮         ╭────────────────╮╭────────────────────────────╮╭────────⎫
- buf[25] = ⎨  �  �  ␊├ �  �  ␊ ┤2  �  �  �  ␉  ␋││3  ␠  �  �  �  �  �  �  ␍  ␊││1  ␉  � ⎬
-           ⎩ ────────╯         ╰────────────────╯╰────────────────────────────╯╰────────⎭
+./build/debug/bin/main 10
 ```
 
-When multi-char unicode characters are broken into char pieces, they don't have a valid printable value.
-
+where the test standalone program `main` is run with the argument `10` . So `make debug` should produce something like:
+```bash
+cmake -S standalone -B build/debug -DCMAKE_BUILD_TYPE=Debug
+-- The CXX compiler identification is AppleClang 14.0.3.14030022
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /Library/Developer/CommandLineTools/usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+Clang-Tidy finished setting up.
+Cppcheck finished setting up.
+INFO adding target main from /U/d/f.wiki/standalone/source/main.cpp
+-- enable_sanitizer: Address
+-- Testing with Address sanitizer
+--   Building with Address sanitizer
+-- Sanitizer flags:  -fsanitize=address
+--  Building with  -fsanitize=address
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /U/d/f.wiki/build/debug
+cmake --build build/debug --config Debug
+[ 50%] Building CXX object CMakeFiles/main.dir/source/main.cpp.o
+/U/d/f.wiki/standalone/source/main.cpp:14:20: warning: implicit conversion changes signedness: 'int' to 'uint32_t' (aka 'unsigned int') [clang-diagnostic-sign-conversion]
+    uint32_t num = atoi(argv[1]);
+             ~~~   ^~~~~~~~~~~~~
+Checking /U/d/f.wiki/standalone/source/main.cpp ...
+/U/d/f.wiki/standalone/source/main.cpp:14:20: warning: implicit conversion changes signedness: 'int' to 'uint32_t' (aka 'unsigned int') [-Wsign-conversion]
+    uint32_t num = atoi(argv[1]);
+             ~~~   ^~~~~~~~~~~~~
+1 warning generated.
+[100%] Linking CXX executable bin/main
+[100%] Built target main
+./build/debug/bin/main 10
+ 10! = 3628800
+```
 
