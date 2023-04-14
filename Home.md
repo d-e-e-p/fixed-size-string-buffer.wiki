@@ -3,13 +3,15 @@
 Lets say the new project is called `Fac` and you're going to use the `lmath` namespace to define a class that computes
 factorial of large integers, eg 100! 
 
-## []Step0 : make sure everything runs!
+## [] Step0 : make sure everything runs!
 
 First validate that without any modifications `make all` works.  
+Then validate actions under [.github/workflows/ci.yml](.github/workflows/ci.yml) execute correctly.
+Along the steps, ci should be checked after every push instead of at the end.
 
-## []Step1 : edit the standalone and include
+## [] Step1 : edit the standalone and include
 
-Edit the files `factorial.h` and `main.cpp` to look like this:
+Edit `factorial.h` and `main.cpp` to look like:
 
 <big><pre>
 ├── [Makefile](Makefile)
@@ -73,7 +75,7 @@ Checking /U/d/f.wiki/standalone/source/main.cpp ...
  10! = 3628800
 ```
 
-## []Step2 : Build testbench
+## [] Step2 : Build testbench
 
 setup the test dir to look like this, including the changes in these 2 files:
 
@@ -101,7 +103,7 @@ target_link_libraries(${PROJECT_NAME} Catch2::Catch2WithMain)
 1/1 Test #1: tests ............................   Passed    0.15 sec
 ```
 
-## []Step3 : Build benchmark
+## [] Step3 : Run benchmark
 
 Again, just for variety, Catch2 is used for benchmarking. this requires a small change in `Makefile` 
 where the `unit_bench` command has to be given test to run, `unit_bench "*"` runs all tests.
@@ -142,7 +144,7 @@ fibonacci 10                                   100         54645          0 ns
 ...
 ```
 
-## []Step4 : Run Coverage
+## [] Step4 : Run Coverage
 
 `make coverage` should run correctly using test infrastructure to produce:
 
@@ -156,12 +158,14 @@ test/source	     100.0 %	9 / 9	100.0 %	4 / 4
 
 Good luck getting that on a real project.
 
-## []Step5: Setup cmake install process
+## [] Step5: Setup cmake install process
 
 Update [install/CMakeLists.txt](install/CMakeLists.txt) with new project name/version and run `make install`
 For a header-only library there are no changes needed: see [PackageProject.cmake](https://github.com/TheLartians/PackageProject.cmake) for all the settings.
 
-## []Step6: Generate Documentation
+Single-header-only library is relatively easy to install: for more complex cases there should be a step that tries to test the installed version of library.
+
+## [] Step6: Generate Documentation
 
 Update 'CMakeLists.txt' with project info. You might have to change last line of `Doxyfile` from 
 `M_SHOW_UNDOCUMENTED = NO` to `M_SHOW_UNDOCUMENTED = YES` to see all the files that don't have
@@ -177,4 +181,5 @@ docs/
 </pre></big>
 
 
+## [] The End
 
