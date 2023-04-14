@@ -1,15 +1,22 @@
 # How to use this project as a template
 
-Lets say the new project is called `Fac` and you're going to use the `lmath` namespace to define a class that computes
-factorial of large integers, eg 100! 
+Lets say the new project is called `Factorial` and you're going to define a class that computes factorial!
 
 ## [] Step0 : make sure everything runs!
 
-First validate that without any modifications `make all` works.  
-Then validate actions under [.github/workflows/ci.yml](.github/workflows/ci.yml) execute correctly.
-Along the steps, ci should be checked after every push instead of at the end.
+Clone or fork [fixed-size-string-buffer](https://github.com/d-e-e-p/fixed-size-string-buffer) and first validate that without any modifications `make all` works.
+You might have to get your environment to resemble one of the runners with latest setup.
 
-## [] Step1 : edit the standalone and include
+```bash
+git clone https://github.com/d-e-e-p/fixed-size-string-buffer
+cd fixed-size-string-buffer
+make all
+```
+
+Then rename project and push to validate actions under [.github/workflows/ci.yml](.github/workflows/ci.yml) execute correctly.
+For the steps below, results from ci.yml should be checked after every push.
+
+## [] Step1 : edit the standalone and include files
 
 Edit `factorial.h` and `main.cpp` to look like:
 
@@ -27,7 +34,7 @@ Edit `factorial.h` and `main.cpp` to look like:
 No change is needed in `standalone/CMakeLists.txt` unless `main.cpp` needs external libraries.
 There is an example in this `CMakeLists.txt` of adding the boost library as an example.
 The standalone routine has been renamed from demo to main, so we need to change the default
-program run by the `Makefile` from:
+program run after debug/release in the `Makefile` from:
 
 ```bash
 ./build/debug/bin/demo
@@ -39,7 +46,8 @@ to:
 ./build/debug/bin/main 10
 ```
 
-where the test standalone program `main` is run with the argument `10` . So `make debug` should produce something like:
+the test standalone program `main` is run with the argument `10` . So `make debug` should produce something like:
+
 ```bash
 cmake -S standalone -B build/debug -DCMAKE_BUILD_TYPE=Debug
 -- The CXX compiler identification is AppleClang 14.0.3.14030022
