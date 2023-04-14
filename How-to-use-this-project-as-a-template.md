@@ -1,8 +1,7 @@
-# How to use this project as a template
 
 Lets say the new project is called `Factorial` and you're going to define a class that computes factorial!
 
-## [] Step0 : make sure everything runs!
+# [] Step0 : make sure everything runs!
 
 Clone or fork [fixed-size-string-buffer](https://github.com/d-e-e-p/fixed-size-string-buffer) and first validate that without any modifications `make all` works.
 You might have to get your environment to resemble one of the runners with latest setup.
@@ -16,7 +15,7 @@ make all
 Then rename project and push to validate actions under [.github/workflows/ci.yml](.github/workflows/ci.yml) execute correctly.
 For the steps below, results from ci.yml should be checked after every push.
 
-## [] Step1 : edit the standalone and include files
+# [] Step1 : edit the standalone and include files
 
 Edit `factorial.h` and `main.cpp` to look like:
 
@@ -83,7 +82,7 @@ Checking /U/d/f.wiki/standalone/source/main.cpp ...
  10! = 3628800
 ```
 
-## [] Step2 : Build testbench
+# [] Step2 : Build testbench
 
 setup the test dir to look like this, including the changes in these 2 files:
 
@@ -111,7 +110,7 @@ target_link_libraries(${PROJECT_NAME} Catch2::Catch2WithMain)
 1/1 Test #1: tests ............................   Passed    0.15 sec
 ```
 
-## [] Step3 : Run benchmark
+# [] Step3 : Run benchmark
 
 Again, just for variety, Catch2 is used for benchmarking. this requires a small change in `Makefile` 
 where the `unit_bench` command has to be given test to run, `unit_bench "*"` runs all tests.
@@ -152,7 +151,7 @@ fibonacci 10                                   100         54645          0 ns
 ...
 ```
 
-## [] Step4 : Run Coverage
+# [] Step4 : Run Coverage
 
 `make coverage` should run correctly using test infrastructure to produce:
 
@@ -166,14 +165,14 @@ test/source	     100.0 %	9 / 9	100.0 %	4 / 4
 
 Good luck getting that on a real project.
 
-## [] Step5: Setup cmake install process
+# [] Step5: Setup cmake install process
 
 Update [install/CMakeLists.txt](install/CMakeLists.txt) with new project name/version and run `make install`
 For a header-only library there are no changes needed: see [PackageProject.cmake](https://github.com/TheLartians/PackageProject.cmake) for all the settings.
 
 Single-header-only library is relatively easy to install: for more complex cases there should be a step that tries to test the installed version of library.
 
-## [] Step6: Generate Documentation
+# [] Step6: Generate Documentation
 
 Update 'CMakeLists.txt' with project info. You might have to change last line of `Doxyfile` from 
 `M_SHOW_UNDOCUMENTED = NO` to `M_SHOW_UNDOCUMENTED = YES` to see all the files that don't have
@@ -189,5 +188,5 @@ docs/
 </pre></big>
 
 
-## [] The End
+# [] The End
 
