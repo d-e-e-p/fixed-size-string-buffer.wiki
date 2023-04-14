@@ -48,7 +48,7 @@ bench: ## run benchmark on push operation
 	rm -rf ./build/bench/CMakeCache.txt
 	cmake -S bench -B build/bench -DCMAKE_BUILD_TYPE=Release
 	cmake --build build/bench --config Release
-	./build/bench/bin/unit_bench
+	./build/bench/bin/unit_bench "*"
 
 coverage: ## check code coverage 
 	rm -rf ./build/coverage/CMakeCache.txt
@@ -71,8 +71,6 @@ docs: ## generate Doxygen HTML documentation, including API docs
 	cmake --build build/docs --target GenerateDocs -v
 	-open build/docs/doxygen/html/index.html
 
-windows_unicode_fix: ## needed for unicode output on windows
-	chcp.com 65001
 
 
 

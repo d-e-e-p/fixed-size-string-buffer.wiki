@@ -1,29 +1,27 @@
-# A pre-allocated C++ header-only ring buffer for string messages
-
-## How to use this project as a template
+# How to use this project as a template
 
 Lets say the new project is called `Fac` and you're going to use the `lmath` namespace to define a class that computes
 factorial of large integers, eg 100! 
 
-### Step1 : edit the standalone and include
+## []Step1 : edit the standalone and include
 
-First validate that without any modifications `make all` works.  Then edit the files under standalong and include:
+First validate that without any modifications `make all` works.  Then edit the files `factorial.h` and `main.cpp` to look like this:
 
 <big><pre>
-├── Makefile
+├── [Makefile](Makefile)
 ├── include
 │   └── lmath
 │       └── [factorial.h](include/lmath/factorial.h)
 └── standalone
-    ├── CMakeLists.txt
+    ├── [CMakeLists.txt](standalone/CMakeLists.txt)
     └── source
         └── [main.cpp](standalone/source/main.cpp)
 </pre></big>
 
-No change is needed in standalone/CMakeLists.txt unless main.cpp needs external libraries.
-There is an example in this CMakeLists.txt of adding the boost library as an example.
+No change is needed in `standalone/CMakeLists.txt` unless `main.cpp` needs external libraries.
+There is an example in this `CMakeLists.txt` of adding the boost library as an example.
 The standalone routine has been renamed from demo to main, so we need to change the default
-program run by the Makefile from:
+program run by the `Makefile` from:
 
 ```bash
 ./build/debug/bin/demo
@@ -70,4 +68,30 @@ Checking /U/d/f.wiki/standalone/source/main.cpp ...
 ./build/debug/bin/main 10
  10! = 3628800
 ```
+
+## []Step2 : Build testbench
+
+setup the test dir to look like this, including the changes in these 2 files:
+
+<big><pre>
+└── test
+    ├── [CMakeLists.txt](test/CMakeLists.txt)
+    └── source
+        └── [010-TestCase.cpp](source/010-TestCase.cpp)
+</pre></big>
+
+As a demo, [Catch2](https://github.com/catchorg/Catch2) is used instead of Google Test.
+Really the only lines that need alterations are:
+
+```bash
+CPMAddPackage("gh:catchorg/Catch2@3.3.2")
+...
+target_link_libraries(${PROJECT_NAME} Catch2::Catch2WithMain)
+```
+
+`make test` should fail with some passing tests but eventually failing because Factorial(0) != 1
+
+## []Step3 : Build benchmark
+
+
 
