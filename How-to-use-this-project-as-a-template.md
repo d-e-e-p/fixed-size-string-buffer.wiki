@@ -18,6 +18,10 @@ Results from ci.yml should be checked after every step below.
 
 # [] Step1 : Create examples/include files
 
+- Edit cmake/common.cmake with updated project name and version.
+- Add `factorial.h`, `factorial.cpp` and `demo.cpp` to look something like:
+- No change is needed in `examples/CMakeLists.txt` if libraries don't have external dependencies.
+- No change is needed in `Makefile` if one of the standalone examples is still called `demo.cpp`.
 
 <big><pre>
 ├── [Makefile](Makefile)
@@ -26,18 +30,15 @@ Results from ci.yml should be checked after every step below.
 ├── include
 │   └── lmath
 │       └── [factorial.h](include/lmath/factorial.h)
-├── src
-│   └── [factorial.cpp](src/factorial.cpp)
+├── src    
+│   └── lmath
+│       └── [factorial.cpp](src/lmath/factorial.cpp)
 └── examples
 .   ├── [CMakeLists.txt](examples/CMakeLists.txt)
 .   └── src
 .       └── [main.cpp](examples/src/demo.cpp)
 </pre></big>
 
-- Edit cmake/common.cmake with updated project name and version.
-- Add `factorial.h`, `factorial.cpp` and `main.cpp` to look something like:
-- No change is needed in `examples/CMakeLists.txt` if libraries don't have external dependencies.
-- No change is needed in `Makefile` if one of the standalone examples is called `demo.cpp`.
 
 if `demo.cpp` needs external libraries, they need to be found and added to `CMakeLists.txt`
 using `find_package` or `CPMAddPackage`
