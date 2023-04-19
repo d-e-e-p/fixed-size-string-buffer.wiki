@@ -1,38 +1,42 @@
+# bench cmake 
 
 cmake_minimum_required(VERSION 3.14...3.22)
-
-project(unit_bench LANGUAGES CXX)
-
-# ---- Dependencies ----
 include(../cmake/common.cmake)
 
+project(unit_bench LANGUAGES CXX)
+common_compiler_settings()
+
 # ---- Settings --------
-set(BENCHMARK_ENABLE_TESTING OFF)
 set(CMAKE_BUILD_TYPE "Release")
+set(BENCHMARK_ENABLE_TESTING OFF)
+set(Boost_USE_STATIC_LIBS OFF)
+set(Boost_USE_MULTITHREADED ON)
+set(Boost_USE_STATIC_RUNTIME OFF)
 
 # ---- Packages --------
-#find_package(Boost QUIET)
-#if(NOT Boost_FOUND)
-#    CPMAddPackage("https://github.com/boostorg/boost/releases/download/boost-1.81.0/boost-1.81.0.zip")
-#    find_all_include_directories(${boost_SOURCE_DIR} Boost_INCLUDE_DIRS)
-#endif()
+
 
 #  URL https://github.com/google/benchmark/archive/refs/tags/v1.7.1.zip
 #CPMAddPackage("gh:google/benchmark@1.7.1")
 CPMAddPackage("gh:catchorg/Catch2@3.3.2")
 
+# ---- Libraries -------
+set(libs)
+file(GLOB sources CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/../src/*/*.cpp)
+foreach(source ${sources})
+    get_filename_component(src ${source} NAME_WE)
+    message(INFO " adding target ${src} from ${source}")
+    add_library(${src} STATIC ${source})
+    set_target_properties(${src} PROPERTIES CXX_STANDARD 17 )
+    target_include_directories(${src} PRIVATE "../include")
+    list(APPEND libs ${src})
+endforeach()
+
 # ---- Targets ---------
-file(GLOB sources CONFIGURE_DEPENDS
-    ${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../source/*.cpp
-)
+file(GLOB sources CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
 
 add_executable(${PROJECT_NAME} ${sources})
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_17)
-
-target_link_libraries(${PROJECT_NAME} Catch2::Catch2WithMain)
-
 target_include_directories(${PROJECT_NAME} PRIVATE "../include")
-target_include_directories(${PROJECT_NAME} PRIVATE ${Boost_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME} PRIVATE Catch2::Catch2WithMain ${libs})
 
-#dump_all_vars()

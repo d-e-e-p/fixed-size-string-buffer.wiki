@@ -8,8 +8,9 @@
 .DEFAULT_GOAL := help
 INSTALL_LOCATION := ~/.local
 CPM_SOURCE_CACHE:= .cache/CPM
+#MAKEFLAGS += -j4
+export CMAKE_BUILD_PARALLEL_LEVEL:= 4
 # SHELL=/bin/bash -vx # for debug
-#CCMAKE_COLORS='s=39:p=220:c=207:n=196:y=46'
 
 include cmake/utils.mk
 
@@ -26,15 +27,15 @@ all: clean debug release test bench coverage install validate docs
 clean: ## remove build dir
 	rm -rf build/
 
-debug: ## create debug version of standalone examples
+debug: ## create debug version of examples examples
 	rm -rf ./build/debug/CMakeCache.txt
-	cmake -S standalone -B build/debug -DCMAKE_BUILD_TYPE=Debug
+	cmake -S examples -B build/debug -DCMAKE_BUILD_TYPE=Debug
 	cmake --build build/debug --config Debug 
 	./build/debug/bin/main 10
 
 release: ## create optimized version of examples
 	rm -rf ./build/release/CMakeCache.txt
-	cmake -S standalone -B build/release -DCMAKE_BUILD_TYPE=Release
+	cmake -S examples -B build/release -DCMAKE_BUILD_TYPE=Release
 	cmake --build build/release --config Release 
 	./build/release/bin/main 10
 
@@ -47,17 +48,17 @@ test: ## exercise all queue operations
 bench: ## run benchmark on push operation 
 	rm -rf ./build/bench/CMakeCache.txt
 	cmake -S bench -B build/bench -DCMAKE_BUILD_TYPE=Release
-	cmake --build build/bench --config Release
+	cmake --build build/bench --config Release --target unit_bench
 	./build/bench/bin/unit_bench "*"
 
 coverage: ## check code coverage 
 	rm -rf ./build/coverage/CMakeCache.txt
-	rm -rf ./build/coverage//CMakeFiles/unit_tests.dir
+	rm -rf ./build/coverage/CMakeFiles/unit_tests.dir
 	cmake -S test -B build/coverage -DENABLE_COVERAGE=1
 	cmake --build build/coverage --config Debug
 	cd build/coverage && ctest -C Debug -VV
 	cd build/coverage && make coverage
-	-open build/coverage//coverage/index.html
+	-open build/coverage/coverage/index.html
 
 install: ## copy include files to install location
 	rm -rf ./build/install/CMakeCache.txt
@@ -66,9 +67,11 @@ install: ## copy include files to install location
 
 validate: ## execute from the installed version
 	rm -rf ./build/validate/CMakeCache.txt
+	#cmake -S validate -B build/validate -DCMAKE_INSTALL_PREFIX=$(INSTALL_LOCATION) -DCMAKE_RULE_MESSAGES=OFF -DCMAKE_VERBOSE_MAKEFILE=ON
 	cmake -S validate -B build/validate -DCMAKE_INSTALL_PREFIX=$(INSTALL_LOCATION)
-	cmake --build build/validate --config Release 
-	./build/validate/bin/main 10
+	cmake --build build/validate --config Release
+	build/validate/bin/main_fp 10
+	#build/validate/bin/main_cpm 10
 
 docs: ## generate Doxygen HTML documentation, including API docs
 	rm -rf ./build/docs/CMakeCache.txt
@@ -76,6 +79,7 @@ docs: ## generate Doxygen HTML documentation, including API docs
 	cmake -S docs -B build/docs
 	cmake --build build/docs --target GenerateDocs -v
 	-open build/docs/doxygen/html/index.html
+
 
 
 
