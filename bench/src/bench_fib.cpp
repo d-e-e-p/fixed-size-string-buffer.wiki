@@ -5,18 +5,17 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/benchmark/catch_benchmark.hpp>
 
-#include <cstdint>
 
 TEST_CASE("Benchmark Fibonacci", "[!benchmark]") {
 
     Factorial f;
 
-    BENCHMARK("fibonacci 10") {
-        return f.fact(10);
+    BENCHMARK("fibonacci 0") {
+        return f.fact(0);
     };
 
-    BENCHMARK("fibonacci 25") {
-        return f.fact(25);
+    BENCHMARK("fibonacci 19") {
+        return f.fact(19);
     };
 
 }

@@ -1,19 +1,22 @@
 
 #include <iostream>
-#include <cstdint>
-#include <stdlib.h>  
+#include <cstdlib>
+#include <limits>
 
 #include "lmath/factorial.h"
 
-int main(int argc, char* argv[]) {
+
+// after 19! values are not sane
+int main() {
     Factorial f;
-    uint32_t num = 10;
 
-    if (argc == 2) {
-      num = (uint32_t) atoi(argv[1]);
+    auto max = std::numeric_limits<int>::max();
+    std::cout << "max int is: " << max << std::endl;
+
+    constexpr int num = 15;
+    for (auto i=0; i < num; ++i) {
+      std::cout << " " << i << "! = " << f.fact(i) << std::endl;
     }
-
-    std::cout << " " << num << "! = " << f.fact(num) << std::endl;
     return EXIT_SUCCESS;
 }
 

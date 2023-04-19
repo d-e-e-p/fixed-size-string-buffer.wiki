@@ -68,6 +68,11 @@ Checking /U/d/facto/examples/src/demo.cpp ...
 [100%] Linking CXX executable bin/demo
 [100%] Built target demo
 ./build/debug/bin/demo
+max int is: 2147483647
+ 0! = 1
+ 1! = 1
+ 2! = 2
+...
 ```
 
 # [] Step2 : Build testbench
@@ -97,6 +102,8 @@ target_link_libraries(${PROJECT_NAME} Catch2::Catch2WithMain ${libs})
 1:
 1/1 Test #1: tests ............................   Passed    0.15 sec
 ```
+
+
 
 # [] Step3 : Run benchmark
 
