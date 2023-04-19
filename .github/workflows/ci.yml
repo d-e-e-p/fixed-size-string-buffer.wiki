@@ -5,12 +5,11 @@ on:
   push:
     paths-ignore:
       - 'README.md'
-      - 'Home.md'
       - 'docs/**'
 jobs:
   build-and-test:
     runs-on: ${{ matrix.sys.os }}
-    timeout-minutes: 10
+    timeout-minutes: 15
     strategy:
       matrix:
         sys:
@@ -18,7 +17,7 @@ jobs:
           - { os: ubuntu-latest,  shell: bash }
           - { os: macos-latest,   shell: bash }
         configuration:
-          - release
+          - placeholder
     defaults:
       run:
         shell: ${{ matrix.sys.shell }}
@@ -44,14 +43,19 @@ jobs:
       - uses: actions/cache@v3
         with:
           path: "**/.cache/CPM"
-          key: ${{ github.workflow }}-cpm-modules-${{ hashFiles('**/CMakeLists.txt', '**/*.cmake') }}
+          key: ${{ github.workflow }}-${{ runner.os }}-cpm-modules-${{ hashFiles('**/CMakeLists.txt', '**/*.cmake') }}
 
-      - run: make ${{ matrix.configuration }}
-      - run: make -j4 test
-      - run: make -j4 bench
+      - name: set windows code page to support unicode (UTF-8)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: chcp.com 65001
+      - run: make debug
+      - run: make release
+      - run: make test
+      - run: make bench
       - name: gen coverage info
         if: runner.os == 'Linux'
-        run: make -j4 coverage
+        run: make coverage
 
       - name: Upload coverage reports to Codecov
         if: runner.os == 'Linux'
@@ -62,5 +66,8 @@ jobs:
           verbose: true 
 
       - run: make install
+      - name: validate install
+        if: runner.os != 'Windows'
+        run: make validate
 
       - run: echo "🍏 This job's status is ${{ job.status }}."

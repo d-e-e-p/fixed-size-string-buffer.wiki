@@ -31,13 +31,13 @@ debug: ## create debug version of examples examples
 	rm -rf ./build/debug/CMakeCache.txt
 	cmake -S examples -B build/debug -DCMAKE_BUILD_TYPE=Debug
 	cmake --build build/debug --config Debug 
-	./build/debug/bin/main 10
+	./build/debug/bin/demo
 
 release: ## create optimized version of examples
 	rm -rf ./build/release/CMakeCache.txt
 	cmake -S examples -B build/release -DCMAKE_BUILD_TYPE=Release
 	cmake --build build/release --config Release 
-	./build/release/bin/main 10
+	./build/release/bin/demo
 
 test: ## exercise all queue operations 
 	rm -rf ./build/test/CMakeCache.txt
@@ -70,8 +70,8 @@ validate: ## execute from the installed version
 	#cmake -S validate -B build/validate -DCMAKE_INSTALL_PREFIX=$(INSTALL_LOCATION) -DCMAKE_RULE_MESSAGES=OFF -DCMAKE_VERBOSE_MAKEFILE=ON
 	cmake -S validate -B build/validate -DCMAKE_INSTALL_PREFIX=$(INSTALL_LOCATION)
 	cmake --build build/validate --config Release
-	build/validate/bin/main_fp 10
-	#build/validate/bin/main_cpm 10
+	build/validate/bin/demo_fp 
+	#build/validate/bin/demo_cpm
 
 docs: ## generate Doxygen HTML documentation, including API docs
 	rm -rf ./build/docs/CMakeCache.txt

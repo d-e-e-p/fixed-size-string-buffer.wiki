@@ -6,12 +6,12 @@
 
 int main(int argc, char* argv[]) {
     Factorial f;
+    uint32_t num = 10;
 
-    if (argc != 2) {
-      std::cerr << "Usage: " << argv[0] << " number" << std::endl;
-        return EXIT_FAILURE;
+    if (argc == 2) {
+      num = (uint32_t) atoi(argv[1]);
     }
-    uint32_t num = (uint32_t) atoi(argv[1]);
+
     std::cout << " " << num << "! = " << f.fact(num) << std::endl;
     return EXIT_SUCCESS;
 }
