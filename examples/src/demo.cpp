@@ -1,6 +1,7 @@
 
 #include <iostream>
 #include <cstdint>
+#include <stdlib.h>  
 
 #include "lmath/factorial.h"
 
